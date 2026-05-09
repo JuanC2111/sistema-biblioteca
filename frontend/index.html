@@ -1,0 +1,194 @@
+<!-- frontend/index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biblioteca — Sistema de Inventario</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+    <!-- ── LOGIN ─────────────────────────────────── -->
+    <div id="pagina-login" class="pagina-login">
+    <div class="login-card">
+        <div class="login-logo">
+        <i class="fa-solid fa-book-open"></i>
+        <h1>BiblioSystem</h1>
+        <p>Sistema de Gestión de Inventario</p>
+        </div>
+        <form id="form-login" novalidate>
+        <div class="campo">
+            <label for="login-email">Correo electrónico</label>
+            <div class="input-icon">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" id="login-email" placeholder="admin@biblioteca.com" required />
+            </div>
+            <span class="error-msg" id="err-email"></span>
+        </div>
+        <div class="campo">
+            <label for="login-password">Contraseña</label>
+            <div class="input-icon">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="login-password" placeholder="••••••••" required />
+            <i class="fa-solid fa-eye toggle-pass" id="toggle-pass"></i>
+            </div>
+            <span class="error-msg" id="err-pass"></span>
+        </div>
+        <button type="submit" class="btn-primary" id="btn-login">
+            <span>Ingresar</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <div id="login-error" class="alerta alerta-error oculto"></div>
+        </form>
+    </div>
+    </div>
+
+    <!-- ── APP PRINCIPAL ──────────────────────────── -->
+    <div id="pagina-app" class="oculto">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+        <i class="fa-solid fa-book-open"></i>
+        <span>BiblioSystem</span>
+        </div>
+        <nav class="sidebar-nav">
+        <a href="#" class="nav-item activo" data-seccion="dashboard">
+            <i class="fa-solid fa-chart-pie"></i><span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-seccion="libros">
+            <i class="fa-solid fa-books"></i><span>Libros</span>
+        </a>
+        <a href="#" class="nav-item" data-seccion="prestamos">
+            <i class="fa-solid fa-hand-holding-heart"></i><span>Préstamos</span>
+        </a>
+        <a href="#" class="nav-item" data-seccion="usuarios">
+            <i class="fa-solid fa-users"></i><span>Usuarios</span>
+        </a>
+        </nav>
+        <div class="sidebar-footer">
+        <div class="usuario-info">
+            <i class="fa-solid fa-circle-user"></i>
+            <div>
+            <span id="usuario-nombre">Usuario</span>
+            <small id="usuario-rol">rol</small>
+            </div>
+        </div>
+        <button id="btn-logout" title="Cerrar sesión">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+        </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+        <button class="btn-menu" id="btn-menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <h2 id="titulo-seccion">Dashboard</h2>
+        <div class="topbar-right">
+            <span id="fecha-hoy"></span>
+        </div>
+        </header>
+
+        <!-- ── SECCIÓN: DASHBOARD ── -->
+        <section id="sec-dashboard" class="seccion activa">
+        <div class="stats-grid">
+            <div class="stat-card azul">
+            <div class="stat-icon"><i class="fa-solid fa-books"></i></div>
+            <div class="stat-info">
+                <h3 id="stat-libros">0</h3>
+                <p>Total de libros</p>
+            </div>
+            </div>
+            <div class="stat-card verde">
+            <div class="stat-icon"><i class="fa-solid fa-book-open-reader"></i></div>
+            <div class="stat-info">
+                <h3 id="stat-disponibles">0</h3>
+                <p>Disponibles</p>
+            </div>
+            </div>
+            <div class="stat-card naranja">
+            <div class="stat-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+            <div class="stat-info">
+                <h3 id="stat-prestamos">0</h3>
+                <p>Préstamos activos</p>
+            </div>
+            </div>
+            <div class="stat-card morado">
+            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-info">
+                <h3 id="stat-usuarios">0</h3>
+                <p>Usuarios</p>
+            </div>
+            </div>
+        </div>
+        <div class="dashboard-tabla">
+            <h3>Préstamos activos recientes</h3>
+            <div id="tabla-prestamos-recientes"></div>
+        </div>
+        </section>
+
+        <!-- ── SECCIÓN: LIBROS ── -->
+        <section id="sec-libros" class="seccion oculto">
+        <div class="seccion-header">
+            <div class="buscador">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="buscador-libros" placeholder="Buscar por título, autor o ISBN..." />
+            </div>
+            <button class="btn-primary" id="btn-nuevo-libro">
+            <i class="fa-solid fa-plus"></i> Nuevo libro
+            </button>
+        </div>
+        <div id="tabla-libros" class="tabla-wrapper"></div>
+        </section>
+
+        <!-- ── SECCIÓN: PRÉSTAMOS ── -->
+        <section id="sec-prestamos" class="seccion oculto">
+        <div class="seccion-header">
+            <h3>Préstamos activos</h3>
+            <button class="btn-primary" id="btn-nuevo-prestamo">
+            <i class="fa-solid fa-plus"></i> Nuevo préstamo
+            </button>
+        </div>
+        <div id="tabla-prestamos" class="tabla-wrapper"></div>
+        </section>
+
+        <!-- ── SECCIÓN: USUARIOS ── -->
+        <section id="sec-usuarios" class="seccion oculto">
+        <div class="seccion-header">
+            <h3>Gestión de usuarios</h3>
+            <button class="btn-primary" id="btn-nuevo-usuario">
+            <i class="fa-solid fa-plus"></i> Nuevo usuario
+            </button>
+        </div>
+        <div id="tabla-usuarios" class="tabla-wrapper"></div>
+        </section>
+
+    </main>
+    </div>
+
+    <!-- ── MODAL GENÉRICO ─────────────────────────── -->
+    <div id="modal" class="modal-overlay oculto">
+    <div class="modal-card">
+        <div class="modal-header">
+        <h3 id="modal-titulo">Título</h3>
+        <button id="modal-cerrar"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="modal-body"></div>
+    </div>
+    </div>
+
+    <!-- ── TOAST ──────────────────────────────────── -->
+    <div id="toast" class="toast oculto"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dom.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
